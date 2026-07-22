@@ -2,7 +2,7 @@
 // LibFile: regular_polygon_math_contract.scad
 // Project: Polygon Stack
 // FileGroup: Contract Test
-// FileSummary: Verifies across-flats geometry for every supported side count.
+// FileSummary: Verifies apothem-based nominal sizing for every supported side count.
 //////////////////////////////////////////////////////////////////////
 
 include <../polygon_stack.scad>
@@ -11,7 +11,7 @@ for (side_count = [4 : 12]) {
     wall = rounded_regular_polygon_wall_spec(
         name = str("REGULAR_", side_count, "_MATH_TEST"),
         side_count = side_count,
-        outside_across_flats = 100,
+        nominal_outside_size = 100,
         corner_radius = 24,
         perimeter_clear_span = 8,
         wall_clear_span = 6,
@@ -30,7 +30,7 @@ for (side_count = [4 : 12]) {
     assert(abs(
         regular_polygon_outer_centerline_apothem(wall)
             + wall[RP_TRACE_WIDTH] / 2
-            - wall[RP_OUTSIDE_ACROSS_FLATS] / 2
+            - wall[RP_NOMINAL_OUTSIDE_SIZE] / 2
     ) < 0.000001);
     assert(abs(
         regular_polygon_resolved_perimeter_pitch(wall)

@@ -50,8 +50,8 @@ module run_polygon_stack_project() {
         wall = rounded_regular_polygon_wall_spec(
             name = wb_project_name,
             side_count = wb_lab_polygon_side_count,
-            outside_across_flats =
-                wb_lab_polygon_outside_across_flats,
+            nominal_outside_size =
+                wb_lab_polygon_nominal_outside_size,
             corner_radius = wb_lab_corner_radius,
             perimeter_clear_span = wb_lab_perimeter_clear_span,
             wall_clear_span = wb_lab_wall_clear_span,

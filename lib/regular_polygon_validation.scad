@@ -12,8 +12,8 @@ module validate_regular_polygon_wall(spec) {
         "Regular polygon wall name must be a non-empty string.");
     assert(regular_polygon_side_count_valid(spec[RP_SIDE_COUNT]),
         "Regular polygon side count must be an integer from 4 through 12.");
-    assert(spec[RP_OUTSIDE_ACROSS_FLATS] > 0,
-        "Outside across-flats size must be positive.");
+    assert(spec[RP_NOMINAL_OUTSIDE_SIZE] > 0,
+        "Nominal outside size must be positive.");
     assert(spec[RP_CORNER_RADIUS] > 0,
         "Regular polygon corner radius must be positive.");
     assert(spec[RP_PERIMETER_CLEAR_SPAN] > 0,
@@ -48,7 +48,7 @@ module validate_regular_polygon_wall(spec) {
     ));
 
     assert(regular_polygon_outer_centerline_apothem(spec) > 0,
-        "Trace width consumes the outside across-flats size.");
+        "Trace width consumes the nominal outside size.");
     assert(regular_polygon_outer_centerline_corner_radius(spec) > 0,
         "Trace width consumes the outside corner radius.");
     assert(

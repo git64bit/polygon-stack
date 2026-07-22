@@ -10,7 +10,7 @@ include <../polygon_stack.scad>
 wall = rounded_regular_polygon_wall_spec(
     name = "ROUNDED_OCTAGON_RENDER_TEST",
     side_count = 8,
-    outside_across_flats = 100,
+    nominal_outside_size = 100,
     corner_radius = 24,
     perimeter_clear_span = 8,
     wall_clear_span = 6,

@@ -28,8 +28,10 @@ perimeter clear span is a target; the complete closed perimeter is divided
 into the nearest even whole number of equal bays.
 
 The regular-polygon Workbench supports side counts `4` through `12`. Its
-finished size is measured across the outside flats. Each polygon retains a
-straight face section for controlled seam placement.
+nominal outside size is twice the outside apothem. For even-sided polygons
+this equals the outside across-flats measurement. For odd-sided polygons it is
+an apothem-derived nominal size rather than a maximum envelope. Each polygon
+retains a straight face section for controlled seam placement.
 
 ## Independence
 

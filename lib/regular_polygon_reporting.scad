@@ -12,8 +12,8 @@ module report_regular_polygon_wall(spec, report_level = "full") {
     echo("------------------------------------------------------------");
     echo(str("Polygon Stack wall: ", spec[RP_NAME]));
     echo(str("Regular polygon sides: ", spec[RP_SIDE_COUNT]));
-    echo(str("Outside across flats: ",
-        spec[RP_OUTSIDE_ACROSS_FLATS], " mm"));
+    echo(str("Nominal outside size (2 x apothem): ",
+        spec[RP_NOMINAL_OUTSIDE_SIZE], " mm"));
     echo(str("Corner radius: ", spec[RP_CORNER_RADIUS], " mm"));
     echo(str("Trace width: ", spec[RP_TRACE_WIDTH], " mm"));
     echo(str("Through-wall clear spans: ", spec[RP_WALL_SPAN_COUNT]));

@@ -1,0 +1,51 @@
+Polygon Stack Batch 005
+Base commit: 2896968
+Version: 0.0.5
+
+Scope
+-----
+Resolve the regular-polygon size terminology before part-number definitions.
+The geometry is unchanged.
+
+New files
+---------
+BATCH_005_DELTA.txt
+
+Changed files
+-------------
+BASE_SHA
+VERSION
+README.md
+polygon_stack.scad
+main.scad
+config/defaults.scad
+registries/laboratory_projects.scad
+lib/indices.scad
+lib/schema.scad
+lib/regular_polygon_math.scad
+lib/regular_polygon_validation.scad
+lib/regular_polygon_reporting.scad
+workbenches/regular-polygon.scad
+docs/PROJECT_SCOPE.md
+tests/public_foundation_contract.scad
+tests/regular_polygon_math_contract.scad
+tests/regular_polygon_path_contract.scad
+tests/regular_polygon_render_contract.scad
+tests/regular_polygon_legacy_preset_contract.scad
+tests/workbench_wrapper_contract.scad
+tests/README.md
+
+Terminology contract
+--------------------
+- The Customizer field is `lab_polygon_nominal_outside_size`.
+- Nominal outside size equals twice the outside polygon apothem.
+- For even-sided polygons, this equals the literal outside across-flats size.
+- For odd-sided polygons, this is an apothem-derived nominal size and is not
+  the maximum face-to-vertex envelope.
+- No geometry, path, layer, seam, or wall-span calculation is changed.
+- `lab_polygon_outside_across_flats` remains accepted as a hidden legacy input
+  so an existing Batch 004 preset can still resolve.
+
+Deletions
+---------
+None.

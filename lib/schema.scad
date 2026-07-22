@@ -43,7 +43,7 @@ function rounded_rectangle_wall_spec(
 function rounded_regular_polygon_wall_spec(
     name,
     side_count,
-    outside_across_flats,
+    nominal_outside_size,
     corner_radius,
     perimeter_clear_span,
     wall_clear_span,
@@ -56,7 +56,7 @@ function rounded_regular_polygon_wall_spec(
 ) = [
     name,
     side_count,
-    outside_across_flats,
+    nominal_outside_size,
     corner_radius,
     perimeter_clear_span,
     wall_clear_span,

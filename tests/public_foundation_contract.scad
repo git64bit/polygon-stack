@@ -45,7 +45,7 @@ wall = rounded_rectangle_wall_spec(
 regular_wall = rounded_regular_polygon_wall_spec(
     name = "TEST_REGULAR_WALL",
     side_count = 8,
-    outside_across_flats = 80,
+    nominal_outside_size = 80,
     corner_radius = 20,
     perimeter_clear_span = 8,
     wall_clear_span = 6,
@@ -60,8 +60,8 @@ assert(regular_project[PR_KIND] == "rounded_regular_polygon");
 assert(len(wall) == 12);
 assert(len(regular_wall) == 12);
 assert(POLYGON_STACK_API_VERSION == 1);
-assert(POLYGON_STACK_SCHEMA_VERSION == 4);
+assert(POLYGON_STACK_SCHEMA_VERSION == 5);
 assert(POLYGON_STACK_ROUNDED_RECTANGLE_CONTRACT_VERSION == 2);
-assert(POLYGON_STACK_REGULAR_POLYGON_CONTRACT_VERSION == 1);
+assert(POLYGON_STACK_REGULAR_POLYGON_CONTRACT_VERSION == 2);
 
 echo("POLYGON STACK PUBLIC FOUNDATION CONTRACT: PASS");

@@ -21,7 +21,7 @@ LABORATORY_PROJECTS = [
         status = "laboratory",
         notes = str(
             "Mutable rounded regular polygon with four through twelve sides, ",
-            "measured across outside flats."
+            "sized by twice the outside apothem."
         )
     )
 ];

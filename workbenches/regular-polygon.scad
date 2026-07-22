@@ -7,7 +7,8 @@
 
 /* [Regular polygon] */
 lab_polygon_side_count = 8; // [4,5,6,7,8,9,10,11,12]
-lab_polygon_outside_across_flats = 80;
+// Twice the outside apothem; literal across-flats size for even side counts.
+lab_polygon_nominal_outside_size = 80;
 lab_corner_radius = 12;
 
 /* [Grid spans] */

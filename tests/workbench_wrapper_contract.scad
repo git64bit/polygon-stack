@@ -23,7 +23,7 @@ assert(wb_lab_deposited_layer_count == 8);
 assert(wb_lab_seam_face == "SOUTH");
 assert(wb_lab_first_layer_pattern == "PERIMETER");
 assert(wb_lab_polygon_side_count == 8);
-assert(wb_lab_polygon_outside_across_flats == 80);
+assert(wb_lab_polygon_nominal_outside_size == 80);
 assert(wb_lab_polygon_seam_face_index == 0);
 
 echo("POLYGON STACK WORKBENCH WRAPPER CONTRACT: PASS");

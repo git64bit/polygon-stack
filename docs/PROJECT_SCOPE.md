@@ -25,8 +25,11 @@ The regular-polygon generator supports side counts `4` through `12`:
 12  dodecagon
 ```
 
-Finished overall size is measured across the outside flats. Rounded corners
-are tangent to retained straight face sections, allowing the seam to remain
+Nominal outside size is defined as twice the outside apothem. For even-sided
+polygons this equals the outside across-flats measurement. For odd-sided
+polygons it is an apothem-derived nominal size, not the maximum face-to-vertex
+envelope. Rounded corners are tangent to retained straight face sections,
+allowing the seam to remain
 on a selected recessed face rather than on a fully circular contour.
 
 Overall size, corner radius, and through-wall span count naturally limit the

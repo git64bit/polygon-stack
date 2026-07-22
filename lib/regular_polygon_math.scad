@@ -2,7 +2,7 @@
 // LibFile: regular_polygon_math.scad
 // Project: Polygon Stack
 // FileGroup: Geometry Mathematics
-// FileSummary: Resolves rounded regular polygons measured across outside flats.
+// FileSummary: Resolves rounded regular polygons from an apothem-based nominal outside size.
 //////////////////////////////////////////////////////////////////////
 
 function regular_polygon_side_count_valid(side_count) =
@@ -12,7 +12,7 @@ function regular_polygon_turn_angle(spec) =
     360 / spec[RP_SIDE_COUNT];
 
 function regular_polygon_outer_centerline_apothem(spec) =
-    spec[RP_OUTSIDE_ACROSS_FLATS] / 2 - spec[RP_TRACE_WIDTH] / 2;
+    spec[RP_NOMINAL_OUTSIDE_SIZE] / 2 - spec[RP_TRACE_WIDTH] / 2;
 
 function regular_polygon_outer_centerline_corner_radius(spec) =
     spec[RP_CORNER_RADIUS] - spec[RP_TRACE_WIDTH] / 2;
