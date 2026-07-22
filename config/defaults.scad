@@ -19,11 +19,13 @@ wb_lab_outside_width = is_undef(lab_outside_width)
 wb_lab_outside_depth = is_undef(lab_outside_depth)
     ? 60 : lab_outside_depth;
 wb_lab_corner_radius = is_undef(lab_corner_radius)
-    ? 12 : lab_corner_radius;
+    ? 20 : lab_corner_radius;
 wb_lab_perimeter_clear_span = is_undef(lab_perimeter_clear_span)
     ? 8 : lab_perimeter_clear_span;
 wb_lab_wall_clear_span = is_undef(lab_wall_clear_span)
     ? 6 : lab_wall_clear_span;
+wb_lab_wall_span_count = is_undef(lab_wall_span_count)
+    ? 1 : lab_wall_span_count;
 wb_lab_trace_width = is_undef(lab_trace_width)
     ? 0.8 : lab_trace_width;
 wb_lab_deposited_layer_height = is_undef(lab_deposited_layer_height)

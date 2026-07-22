@@ -2,7 +2,7 @@
 // LibFile: rounded_rectangle_validation.scad
 // Project: Polygon Stack
 // FileGroup: Validation
-// FileSummary: Validates the first one-span rounded-rectangle wall contract.
+// FileSummary: Validates the multi-span rounded-rectangle wall contract.
 //////////////////////////////////////////////////////////////////////
 
 function polygon_stack_seam_face_valid(face) =
@@ -30,8 +30,11 @@ module validate_rounded_rectangle_wall(spec) {
         "Perimeter clear span must be positive.");
     assert(spec[RR_WALL_CLEAR_SPAN] > 0,
         "Through-wall clear span must be positive.");
-    assert(spec[RR_WALL_SPAN_COUNT] == 1,
-        "Batch 002 implements exactly one clear span through the wall.");
+    assert(
+        spec[RR_WALL_SPAN_COUNT] >= 1 &&
+            ps_is_integer(spec[RR_WALL_SPAN_COUNT]),
+        "Through-wall span count must be a positive integer."
+    );
     assert(spec[RR_TRACE_WIDTH] > 0,
         "Trace width must be positive.");
     assert(spec[RR_LAYER_HEIGHT] > 0,
@@ -47,11 +50,11 @@ module validate_rounded_rectangle_wall(spec) {
     assert(rounded_rectangle_outer_centerline_radius(spec) > 0,
         "Trace width consumes the outside corner radius.");
     assert(rounded_rectangle_inner_centerline_radius(spec) > 0,
-        "Corner radius is too small for the requested one-span wall.");
+        "Corner radius is too small for the requested wall spans.");
     assert(rounded_rectangle_inner_centerline_width(spec) > 0,
-        "Outside width is too small for the requested one-span wall.");
+        "Outside width is too small for the requested wall spans.");
     assert(rounded_rectangle_inner_centerline_depth(spec) > 0,
-        "Outside depth is too small for the requested one-span wall.");
+        "Outside depth is too small for the requested wall spans.");
     assert(rounded_rectangle_perimeter_bay_count(spec) >= 4,
         "Rounded rectangle perimeter must contain at least four bays.");
 

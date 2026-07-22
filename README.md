@@ -2,9 +2,9 @@
 
 Polygon Stack is an independent OpenSCAD project for staggered, continuous-path walls formed around polygons with controlled straight sections and rounded corners.
 
-## Batch 002 scope
+## Batch 003 scope
 
-Batch 002 introduces the first printable Laboratory geometry: a rounded rectangle with one clear span through the wall.
+Batch 003 extends the rounded-rectangle Laboratory geometry from one clear span to any positive whole number of clear spans through the wall.
 
 Open these entry points directly:
 
@@ -17,11 +17,11 @@ default.scad                  maintainer route
 The Laboratory alternates two continuous deposited paths:
 
 ```text
-PERIMETER    outer contour → seam crossing → inner contour
-CROSS_WALL   repeated wall crossings joined around the perimeter
+PERIMETER    successive wall rails traversed in alternating directions
+CROSS_WALL   full wall crossings joined around the perimeter
 ```
 
-Every layer rests directly on the prior layer. The selected straight face contains the start/end seam. The requested perimeter clear span is treated as a target; the complete closed perimeter is divided into the nearest whole number of equal bays, so no seam bay or quadrant receives the remainder.
+A wall with `N` clear spans has `N + 1` deposited rails. Every layer remains one continuous path and rests directly on the prior layer. The requested perimeter clear span remains a target; the complete closed perimeter is divided into the nearest whole number of equal bays.
 
 ## Independence
 
@@ -43,4 +43,4 @@ push and provide commit SHA
 reconcile before the next batch
 ```
 
-Multiple spans through the wall and non-rectangular polygons remain deferred.
+Regular non-rectangular polygons remain deferred.

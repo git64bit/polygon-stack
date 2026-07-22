@@ -2,7 +2,7 @@
 // LibFile: workbench_wrapper_contract.scad
 // Project: Polygon Stack
 // FileGroup: Contract Test
-// FileSummary: Verifies fallback values for the first Laboratory geometry.
+// FileSummary: Verifies fallback values for the Laboratory geometry.
 //////////////////////////////////////////////////////////////////////
 
 include <../config/defaults.scad>
@@ -16,6 +16,7 @@ assert(wb_lab_outside_depth == 60);
 assert(wb_lab_corner_radius == 12);
 assert(wb_lab_perimeter_clear_span == 8);
 assert(wb_lab_wall_clear_span == 6);
+assert(wb_lab_wall_span_count == 1);
 assert(wb_lab_trace_width == 0.8);
 assert(wb_lab_deposited_layer_height == 0.2);
 assert(wb_lab_deposited_layer_count == 8);

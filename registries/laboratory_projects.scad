@@ -11,7 +11,7 @@ LABORATORY_PROJECTS = [
         kind = "rounded_polygon",
         status = "laboratory",
         notes = str(
-            "Mutable one-span rounded-rectangle wall. Layers alternate ",
+            "Mutable multi-span rounded-rectangle wall. Layers alternate ",
             "perimeter-dominant and cross-wall-dominant continuous paths."
         )
     )

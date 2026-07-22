@@ -1,8 +1,8 @@
 # Paths
 
-`rounded_rectangle_wall.scad` owns the two continuous one-span wall grammars:
+`rounded_rectangle_wall.scad` owns the two continuous multi-span wall grammars:
 
-- `rounded_rectangle_perimeter_path()`
-- `rounded_rectangle_cross_wall_path()`
+- `rounded_rectangle_perimeter_path()` traverses every perimeter rail in alternating directions and joins adjacent rails at the selected seam face.
+- `rounded_rectangle_cross_wall_path()` crosses every rail at each perimeter station and advances around the wall on alternating outer and inner rails.
 
-Both begin on the selected straight seam face. The requested perimeter clear span is treated as a target and the closed perimeter is divided into equal resolved bays.
+The requested perimeter clear span is a target. The complete outer centerline perimeter is divided into the nearest whole number of equal bays.

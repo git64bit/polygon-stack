@@ -2,7 +2,7 @@
 // LibFile: rounded_rectangle_reporting.scad
 // Project: Polygon Stack
 // FileGroup: Reporting
-// FileSummary: Reports resolved one-span rounded-rectangle wall geometry.
+// FileSummary: Reports resolved multi-span rounded-rectangle wall geometry.
 //////////////////////////////////////////////////////////////////////
 
 module report_rounded_rectangle_wall(spec, report_level = "full") {
@@ -16,6 +16,7 @@ module report_rounded_rectangle_wall(spec, report_level = "full") {
     echo(str("Corner radius: ", spec[RR_CORNER_RADIUS], " mm"));
     echo(str("Trace width: ", spec[RR_TRACE_WIDTH], " mm"));
     echo(str("Through-wall clear spans: ", spec[RR_WALL_SPAN_COUNT]));
+    echo(str("Through-wall rails: ", rounded_rectangle_rail_count(spec)));
     echo(str("Through-wall clear span: ",
         spec[RR_WALL_CLEAR_SPAN], " mm"));
     echo(str("Finished wall thickness: ",

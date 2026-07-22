@@ -16,6 +16,7 @@ lab_corner_radius = 12;
 /* [Grid spans] */
 lab_perimeter_clear_span = 8;
 lab_wall_clear_span = 6;
+lab_wall_span_count = 1;
 lab_trace_width = 0.8;
 
 /* [Layer stack] */

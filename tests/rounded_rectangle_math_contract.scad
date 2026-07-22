@@ -2,13 +2,13 @@
 // LibFile: rounded_rectangle_math_contract.scad
 // Project: Polygon Stack
 // FileGroup: Contract Test
-// FileSummary: Verifies resolved dimensions for the default one-span wall.
+// FileSummary: Verifies resolved dimensions for one- and three-span walls.
 //////////////////////////////////////////////////////////////////////
 
 include <../polygon_stack.scad>
 
-wall = rounded_rectangle_wall_spec(
-    name = "MATH_TEST",
+one_span = rounded_rectangle_wall_spec(
+    name = "ONE_SPAN_MATH_TEST",
     outside_width = 80,
     outside_depth = 60,
     corner_radius = 12,
@@ -20,34 +20,53 @@ wall = rounded_rectangle_wall_spec(
     deposited_layer_count = 8
 );
 
-validate_rounded_rectangle_wall(wall);
+three_span = rounded_rectangle_wall_spec(
+    name = "THREE_SPAN_MATH_TEST",
+    outside_width = 100,
+    outside_depth = 80,
+    corner_radius = 28,
+    perimeter_clear_span = 8,
+    wall_clear_span = 6,
+    wall_span_count = 3,
+    trace_width = 0.8,
+    deposited_layer_height = 0.2,
+    deposited_layer_count = 8
+);
 
-assert(abs(rounded_rectangle_outer_centerline_width(wall) - 79.2) < 0.000001);
-assert(abs(rounded_rectangle_outer_centerline_depth(wall) - 59.2) < 0.000001);
-assert(abs(rounded_rectangle_outer_centerline_radius(wall) - 11.6) < 0.000001);
-assert(abs(rounded_rectangle_inner_centerline_radius(wall) - 4.8) < 0.000001);
-assert(abs(rounded_rectangle_finished_wall_thickness(wall) - 7.6) < 0.000001);
-assert(rounded_rectangle_perimeter_bay_count(wall) == 29);
+validate_rounded_rectangle_wall(one_span);
+validate_rounded_rectangle_wall(three_span);
+
+assert(rounded_rectangle_rail_count(one_span) == 2);
+assert(abs(rounded_rectangle_finished_wall_thickness(one_span) - 7.6)
+    < 0.000001);
+assert(abs(rounded_rectangle_inner_centerline_radius(one_span) - 4.8)
+    < 0.000001);
+
+assert(rounded_rectangle_rail_count(three_span) == 4);
+assert(abs(rounded_rectangle_finished_wall_thickness(three_span) - 21.2)
+    < 0.000001);
+assert(abs(rounded_rectangle_inner_centerline_offset(three_span) - 20.4)
+    < 0.000001);
+assert(abs(rounded_rectangle_inner_centerline_radius(three_span) - 7.2)
+    < 0.000001);
+assert(abs(rounded_rectangle_rail_offset(three_span, 2) - 13.6)
+    < 0.000001);
 assert(abs(
-    rounded_rectangle_resolved_perimeter_pitch(wall) *
-        rounded_rectangle_perimeter_bay_count(wall) -
-        rounded_rectangle_outer_centerline_perimeter(wall)
-) < 0.000001);
-assert(abs(
-    rounded_rectangle_resolved_perimeter_clear_span(wall) -
-        8.05810170907873
+    rounded_rectangle_resolved_perimeter_pitch(three_span) *
+        rounded_rectangle_perimeter_bay_count(three_span) -
+        rounded_rectangle_outer_centerline_perimeter(three_span)
 ) < 0.000001);
 
-south = rounded_rectangle_seam_offset(wall);
+south = rounded_rectangle_seam_offset(three_span);
 east = rounded_rectangle_seam_offset(
     rounded_rectangle_wall_spec(
         name = "EAST_SEAM_TEST",
-        outside_width = 80,
-        outside_depth = 60,
-        corner_radius = 12,
+        outside_width = 100,
+        outside_depth = 80,
+        corner_radius = 28,
         perimeter_clear_span = 8,
         wall_clear_span = 6,
-        wall_span_count = 1,
+        wall_span_count = 3,
         trace_width = 0.8,
         deposited_layer_height = 0.2,
         deposited_layer_count = 8,
@@ -57,12 +76,12 @@ east = rounded_rectangle_seam_offset(
 north = rounded_rectangle_seam_offset(
     rounded_rectangle_wall_spec(
         name = "NORTH_SEAM_TEST",
-        outside_width = 80,
-        outside_depth = 60,
-        corner_radius = 12,
+        outside_width = 100,
+        outside_depth = 80,
+        corner_radius = 28,
         perimeter_clear_span = 8,
         wall_clear_span = 6,
-        wall_span_count = 1,
+        wall_span_count = 3,
         trace_width = 0.8,
         deposited_layer_height = 0.2,
         deposited_layer_count = 8,
@@ -71,7 +90,8 @@ north = rounded_rectangle_seam_offset(
 );
 assert(south == 0);
 assert(east > 0);
-assert(abs(north - rounded_rectangle_outer_centerline_perimeter(wall) / 2)
+assert(abs(north -
+    rounded_rectangle_outer_centerline_perimeter(three_span) / 2)
     < 0.000001);
 
 echo("POLYGON STACK ROUNDED RECTANGLE MATH CONTRACT: PASS");

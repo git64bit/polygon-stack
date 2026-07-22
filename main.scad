@@ -32,7 +32,7 @@ module run_polygon_stack_project() {
             corner_radius = wb_lab_corner_radius,
             perimeter_clear_span = wb_lab_perimeter_clear_span,
             wall_clear_span = wb_lab_wall_clear_span,
-            wall_span_count = 1,
+            wall_span_count = wb_lab_wall_span_count,
             trace_width = wb_lab_trace_width,
             deposited_layer_height = wb_lab_deposited_layer_height,
             deposited_layer_count = wb_lab_deposited_layer_count,

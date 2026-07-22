@@ -2,7 +2,7 @@
 // LibFile: rounded_rectangle_stack.scad
 // Project: Polygon Stack
 // FileGroup: Printable Geometry
-// FileSummary: Alternates perimeter- and cross-wall-dominant deposited layers.
+// FileSummary: Alternates multi-rail perimeter and cross-wall deposited layers.
 //////////////////////////////////////////////////////////////////////
 
 function rounded_rectangle_layer_pattern(

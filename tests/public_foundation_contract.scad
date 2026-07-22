@@ -35,7 +35,7 @@ wall = rounded_rectangle_wall_spec(
 assert(project[PR_KIND] == "rounded_polygon");
 assert(len(wall) == 12);
 assert(POLYGON_STACK_API_VERSION == 1);
-assert(POLYGON_STACK_SCHEMA_VERSION == 2);
-assert(POLYGON_STACK_ROUNDED_RECTANGLE_CONTRACT_VERSION == 1);
+assert(POLYGON_STACK_SCHEMA_VERSION == 3);
+assert(POLYGON_STACK_ROUNDED_RECTANGLE_CONTRACT_VERSION == 2);
 
 echo("POLYGON STACK PUBLIC FOUNDATION CONTRACT: PASS");

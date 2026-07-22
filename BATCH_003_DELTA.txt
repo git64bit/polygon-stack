@@ -1,0 +1,49 @@
+Polygon Stack Batch 003
+Base commit: 3056607
+Version: 0.0.3
+
+Scope
+-----
+Extend the accepted rounded rectangle from exactly one clear span to any
+positive integer number of clear spans through the wall.
+
+Changed files
+-------------
+BASE_SHA
+VERSION
+README.md
+polygon_stack.scad
+main.scad
+config/defaults.scad
+registries/laboratory_projects.scad
+workbenches/laboratory.scad
+lib/rounded_rectangle_math.scad
+lib/rounded_rectangle_validation.scad
+lib/rounded_rectangle_reporting.scad
+paths/rounded_rectangle_wall.scad
+geometry/rounded_rectangle_stack.scad
+geometry/README.md
+paths/README.md
+tests/public_foundation_contract.scad
+tests/rounded_rectangle_math_contract.scad
+tests/rounded_rectangle_path_contract.scad
+tests/rounded_rectangle_render_contract.scad
+tests/workbench_registry_contract.scad
+tests/workbench_wrapper_contract.scad
+docs/PROJECT_SCOPE.md
+BATCH_003_DELTA.txt
+
+Geometry contract
+-----------------
+- Through-wall span count is any positive integer that fits the profile.
+- N clear spans create N + 1 deposited perimeter rails.
+- Finished wall thickness is derived from trace width, clear span, and count.
+- PERIMETER layers traverse every rail in alternating directions.
+- CROSS_WALL layers cross every rail at each perimeter station.
+- Every deposited layer remains one continuous path.
+- Every layer rests directly on the preceding layer.
+- Perimeter bays remain evenly divided around the complete outer contour.
+
+Deletions
+---------
+None.

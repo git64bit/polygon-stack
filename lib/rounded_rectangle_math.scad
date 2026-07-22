@@ -2,7 +2,7 @@
 // LibFile: rounded_rectangle_math.scad
 // Project: Polygon Stack
 // FileGroup: Geometry Mathematics
-// FileSummary: Resolves one-span rounded-rectangle wall dimensions and frames.
+// FileSummary: Resolves multi-span rounded-rectangle wall dimensions and frames.
 //////////////////////////////////////////////////////////////////////
 
 function ps_is_integer(value) = floor(value) == value;
@@ -29,20 +29,27 @@ function rounded_rectangle_outer_centerline_radius(spec) =
 function rounded_rectangle_wall_pitch(spec) =
     spec[RR_TRACE_WIDTH] + spec[RR_WALL_CLEAR_SPAN];
 
+function rounded_rectangle_rail_count(spec) =
+    spec[RR_WALL_SPAN_COUNT] + 1;
+
 function rounded_rectangle_finished_wall_thickness(spec) =
-    2 * spec[RR_TRACE_WIDTH] + spec[RR_WALL_CLEAR_SPAN];
+    spec[RR_TRACE_WIDTH]
+        + spec[RR_WALL_SPAN_COUNT] * rounded_rectangle_wall_pitch(spec);
+
+function rounded_rectangle_inner_centerline_offset(spec) =
+    spec[RR_WALL_SPAN_COUNT] * rounded_rectangle_wall_pitch(spec);
 
 function rounded_rectangle_inner_centerline_width(spec) =
     rounded_rectangle_outer_centerline_width(spec)
-        - 2 * rounded_rectangle_wall_pitch(spec);
+        - 2 * rounded_rectangle_inner_centerline_offset(spec);
 
 function rounded_rectangle_inner_centerline_depth(spec) =
     rounded_rectangle_outer_centerline_depth(spec)
-        - 2 * rounded_rectangle_wall_pitch(spec);
+        - 2 * rounded_rectangle_inner_centerline_offset(spec);
 
 function rounded_rectangle_inner_centerline_radius(spec) =
     rounded_rectangle_outer_centerline_radius(spec)
-        - rounded_rectangle_wall_pitch(spec);
+        - rounded_rectangle_inner_centerline_offset(spec);
 
 function rounded_rectangle_perimeter(width, depth, radius) =
     2 * (width + depth - 4 * radius) + 2 * PI * radius;
@@ -160,7 +167,21 @@ function rounded_rectangle_frame_at_distance(
           ], [-cos(angle), -sin(angle)]]
         : [[-half_straight_x + (s - c8), -depth / 2], [0, 1]];
 
-function rounded_rectangle_wall_point(spec, distance, rail = "outer") =
+function rounded_rectangle_resolve_rail_index(spec, rail) =
+    rail == "outer" ? 0 :
+    rail == "inner" ? spec[RR_WALL_SPAN_COUNT] :
+    rail;
+
+function rounded_rectangle_rail_offset(spec, rail) =
+    let(rail_index = rounded_rectangle_resolve_rail_index(spec, rail))
+    assert(
+        ps_is_integer(rail_index) && rail_index >= 0 &&
+            rail_index <= spec[RR_WALL_SPAN_COUNT],
+        str("Rounded rectangle rail index out of range: ", rail_index)
+    )
+    rail_index * rounded_rectangle_wall_pitch(spec);
+
+function rounded_rectangle_wall_point(spec, distance, rail = 0) =
     let(
         frame = rounded_rectangle_frame_at_distance(
             rounded_rectangle_outer_centerline_width(spec),
@@ -169,9 +190,7 @@ function rounded_rectangle_wall_point(spec, distance, rail = "outer") =
             distance
         )
     )
-    rail == "outer"
-        ? frame[0]
-        : frame[0] + frame[1] * rounded_rectangle_wall_pitch(spec);
+    frame[0] + frame[1] * rounded_rectangle_rail_offset(spec, rail);
 
 function rounded_rectangle_contour_segment_count(spec) =
     max(64, 4 * rounded_rectangle_regular_bay_count(spec));
