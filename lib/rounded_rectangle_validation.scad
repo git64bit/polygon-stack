@@ -9,9 +9,6 @@ function polygon_stack_seam_face_valid(face) =
     face == "SOUTH" || face == "EAST" ||
     face == "NORTH" || face == "WEST";
 
-function polygon_stack_layer_pattern_valid(pattern) =
-    pattern == "PERIMETER" || pattern == "CROSS_WALL";
-
 module validate_rounded_rectangle_wall(spec) {
     assert(len(spec) == 12,
         "Rounded rectangle wall records must contain twelve fields.");

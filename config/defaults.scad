@@ -36,3 +36,12 @@ wb_lab_seam_face = is_undef(lab_seam_face)
     ? "SOUTH" : lab_seam_face;
 wb_lab_first_layer_pattern = is_undef(lab_first_layer_pattern)
     ? "PERIMETER" : lab_first_layer_pattern;
+
+wb_lab_polygon_side_count = is_undef(lab_polygon_side_count)
+    ? 8 : lab_polygon_side_count;
+wb_lab_polygon_outside_across_flats =
+    is_undef(lab_polygon_outside_across_flats)
+        ? 80 : lab_polygon_outside_across_flats;
+wb_lab_polygon_seam_face_index =
+    is_undef(lab_polygon_seam_face_index)
+        ? 0 : lab_polygon_seam_face_index;

@@ -2,17 +2,22 @@
 // LibFile: validation.scad
 // Project: Polygon Stack
 // FileGroup: Validation
-// FileSummary: Validates the initial project and scaffold contracts.
+// FileSummary: Validates shared project and layer-pattern contracts.
 //////////////////////////////////////////////////////////////////////
 
 function polygon_project_kind_valid(kind) =
-    kind == "rounded_polygon" || kind == "catalog";
+    kind == "rounded_polygon" ||
+    kind == "rounded_regular_polygon" ||
+    kind == "catalog";
 
 function polygon_project_status_valid(status) =
     status == "stub" ||
     status == "laboratory" ||
     status == "released" ||
     status == "retired";
+
+function polygon_stack_layer_pattern_valid(pattern) =
+    pattern == "PERIMETER" || pattern == "CROSS_WALL";
 
 module validate_project(project) {
     assert(len(project) == 4,

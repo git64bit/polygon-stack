@@ -14,4 +14,12 @@ Rounded rectangle contracts:
 - `rounded_rectangle_path_contract.scad`
 - `rounded_rectangle_render_contract.scad`
 
-The render contract produces two direct-contact layers for visual inspection.
+Rounded regular-polygon contracts:
+
+- `regular_polygon_math_contract.scad`
+- `regular_polygon_path_contract.scad`
+- `regular_polygon_render_contract.scad`
+
+The regular-polygon math and path contracts exercise every supported side count
+from four through twelve. Each render contract produces two direct-contact
+layers for visual inspection.

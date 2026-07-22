@@ -39,3 +39,31 @@ function rounded_rectangle_wall_spec(
     seam_face,
     first_layer_pattern
 ];
+
+function rounded_regular_polygon_wall_spec(
+    name,
+    side_count,
+    outside_across_flats,
+    corner_radius,
+    perimeter_clear_span,
+    wall_clear_span,
+    wall_span_count,
+    trace_width,
+    deposited_layer_height,
+    deposited_layer_count,
+    seam_face_index = 0,
+    first_layer_pattern = "PERIMETER"
+) = [
+    name,
+    side_count,
+    outside_across_flats,
+    corner_radius,
+    perimeter_clear_span,
+    wall_clear_span,
+    wall_span_count,
+    trace_width,
+    deposited_layer_height,
+    deposited_layer_count,
+    seam_face_index,
+    first_layer_pattern
+];

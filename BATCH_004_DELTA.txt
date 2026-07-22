@@ -1,0 +1,71 @@
+Polygon Stack Batch 004
+Base commit: 3706583
+Version: 0.0.4
+
+Scope
+-----
+Add one generic rounded regular-polygon generator for side counts 4 through
+12. Finished overall size is measured across the outside flats.
+
+New files
+---------
+workbenches/regular-polygon.scad
+lib/regular_polygon_math.scad
+lib/regular_polygon_validation.scad
+lib/regular_polygon_reporting.scad
+paths/regular_polygon_wall.scad
+geometry/regular_polygon_stack.scad
+tests/regular_polygon_math_contract.scad
+tests/regular_polygon_path_contract.scad
+tests/regular_polygon_render_contract.scad
+BATCH_004_DELTA.txt
+
+Changed files
+-------------
+BASE_SHA
+VERSION
+README.md
+default.scad
+polygon_stack.scad
+main.scad
+config/defaults.scad
+registries/laboratory_projects.scad
+lib/indices.scad
+lib/schema.scad
+lib/validation.scad
+lib/rounded_rectangle_validation.scad
+geometry/README.md
+paths/README.md
+tests/README.md
+tests/public_foundation_contract.scad
+tests/workbench_registry_contract.scad
+tests/workbench_wrapper_contract.scad
+docs/ARCHITECTURE.md
+docs/PROJECT_SCOPE.md
+
+Geometry contract
+-----------------
+- Supported side counts are exactly 4, 5, 6, 7, 8, 9, 10, 11, and 12.
+- Finished overall size is measured across outside flats.
+- Face zero is centered on the south flat; face indexes increase
+  counterclockwise.
+- Rounded corners remain tangent to straight seam faces.
+- Existing multi-span perimeter/cross-wall layer grammar is preserved.
+- Every deposited layer remains one continuous path.
+- Every layer rests directly on the preceding layer.
+- Perimeter bays remain evenly divided around the complete outer contour.
+- The resolved bay count is even so cross-wall alternation closes correctly
+  across the selected seam.
+- Validation protects the basic geometric domain without qualifying every
+  unusual positive Laboratory combination.
+
+Customizer contract
+-------------------
+- Side count is a fixed dropdown from 4 through 12.
+- Rounded rectangle and regular polygon use separate wrappers so irrelevant
+  controls are not mixed.
+- Useful combinations are retained as named Customizer presets.
+
+Deletions
+---------
+None.

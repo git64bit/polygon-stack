@@ -6,7 +6,7 @@
 //////////////////////////////////////////////////////////////////////
 
 /* [Project selection] */
-project_name_selected = "ROUNDED_POLYGON_LAB"; // [ROUNDED_POLYGON_LAB,CATALOG_WORKBENCH_STUB]
+project_name_selected = "ROUNDED_POLYGON_LAB"; // [ROUNDED_POLYGON_LAB,ROUNDED_REGULAR_POLYGON_LAB,CATALOG_WORKBENCH_STUB]
 
 /* [Render mode] */
 render_mode = "report_only"; // [report_only]

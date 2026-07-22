@@ -1,31 +1,42 @@
 # Polygon Stack
 
-Polygon Stack is an independent OpenSCAD project for staggered, continuous-path walls formed around polygons with controlled straight sections and rounded corners.
+Polygon Stack develops grid-like deposited paths around enclosed polygonal
+walls. It is an independent OpenSCAD project derived from lessons learned in
+Grid Stack, without a runtime dependency on Grid Stack.
 
-## Batch 003 scope
-
-Batch 003 extends the rounded-rectangle Laboratory geometry from one clear span to any positive whole number of clear spans through the wall.
+## Workbenches
 
 Open these entry points directly:
 
 ```text
-workbenches/laboratory.scad   mutable rounded-rectangle wall
-workbenches/catalog.scad      read-only accepted-object route
-default.scad                  maintainer route
+workbenches/laboratory.scad       mutable rounded rectangle
+workbenches/regular-polygon.scad  mutable regular 4–12 sided polygon
+workbenches/catalog.scad          read-only accepted-object route
+default.scad                      maintainer route
 ```
 
-The Laboratory alternates two continuous deposited paths:
+Both Laboratory generators alternate two continuous deposited paths:
 
 ```text
 PERIMETER    successive wall rails traversed in alternating directions
 CROSS_WALL   full wall crossings joined around the perimeter
 ```
 
-A wall with `N` clear spans has `N + 1` deposited rails. Every layer remains one continuous path and rests directly on the prior layer. The requested perimeter clear span remains a target; the complete closed perimeter is divided into the nearest whole number of equal bays.
+A wall with `N` clear spans has `N + 1` deposited rails. Every layer remains
+one continuous path and rests directly on the prior layer. The requested
+perimeter clear span is a target; the complete closed perimeter is divided
+into the nearest even whole number of equal bays.
+
+The regular-polygon Workbench supports side counts `4` through `12`. Its
+finished size is measured across the outside flats. Each polygon retains a
+straight face section for controlled seam placement.
 
 ## Independence
 
-The organizational pattern was copied from the released Grid Stack project, then renamed and reduced for Polygon Stack. Polygon Stack does not `use`, `include`, import, or otherwise depend on the Grid Stack repository. Copied files are native Polygon Stack files and may evolve independently.
+The organizational pattern was copied from the released Grid Stack project,
+then renamed and reduced for Polygon Stack. Polygon Stack does not `use`,
+`include`, import, or otherwise depend on the Grid Stack repository. Copied
+files are native Polygon Stack files and may evolve independently.
 
 ## Intended workflow
 
@@ -38,9 +49,9 @@ upload delta ZIP
         ↓
 F5 test in OpenSCAD
         ↓
+save useful geometry as a named Customizer preset
+        ↓
 push and provide commit SHA
         ↓
 reconcile before the next batch
 ```
-
-Regular non-rectangular polygons remain deferred.
