@@ -13,6 +13,7 @@ include <../registries/catalog_projects.scad>
 
 assert(len(LABORATORY_PROJECTS) == 1);
 assert(LABORATORY_PROJECTS[0][PR_NAME] == "ROUNDED_POLYGON_LAB");
+assert(LABORATORY_PROJECTS[0][PR_STATUS] == "laboratory");
 assert(len(CATALOG_PROJECTS) == 1);
 assert(CATALOG_PROJECTS[0][PR_NAME] == "CATALOG_WORKBENCH_STUB");
 
@@ -26,8 +27,9 @@ assert(len(records_named(
 )) == 0);
 
 assert(workbench_render_mode_allowed("laboratory", "report_only"));
+assert(workbench_render_mode_allowed("laboratory", "structural_wall"));
 assert(workbench_render_mode_allowed("catalog", "report_only"));
 assert(!workbench_render_mode_allowed("catalog", "structural_wall"));
-assert(POLYGON_STACK_SCAFFOLD_VERSION == 1);
+assert(POLYGON_STACK_SCAFFOLD_VERSION == 2);
 
 echo("POLYGON STACK WORKBENCH REGISTRY CONTRACT: PASS");

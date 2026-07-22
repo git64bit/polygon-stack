@@ -1,0 +1,65 @@
+Polygon Stack Batch 002
+Base commit: f1d2fe5
+Version: 0.0.2
+
+Scope
+-----
+Introduce the first printable Laboratory geometry: a rounded rectangle with
+one clear span through the wall.
+
+New files
+---------
+lib/rounded_rectangle_math.scad
+lib/rounded_rectangle_validation.scad
+lib/rounded_rectangle_reporting.scad
+paths/rounded_rectangle_wall.scad
+geometry/trace_path.scad
+geometry/rounded_rectangle_stack.scad
+tests/rounded_rectangle_math_contract.scad
+tests/rounded_rectangle_path_contract.scad
+tests/rounded_rectangle_render_contract.scad
+BATCH_002_DELTA.txt
+
+Changed files
+-------------
+BASE_SHA
+VERSION
+README.md
+polygon_stack.scad
+main.scad
+config/defaults.scad
+config/workbenches.scad
+registries/laboratory_projects.scad
+workbenches/laboratory.scad
+lib/indices.scad
+lib/schema.scad
+docs/PROJECT_SCOPE.md
+paths/README.md
+geometry/README.md
+tests/README.md
+tests/public_foundation_contract.scad
+tests/workbench_registry_contract.scad
+tests/workbench_wrapper_contract.scad
+
+Geometry contract
+-----------------
+- Finished outside width/depth and rounded corner radius are explicit.
+- Exactly one clear span exists through the wall.
+- Every deposited layer is one continuous path.
+- PERIMETER and CROSS_WALL paths alternate by layer.
+- Every layer rests directly on the preceding layer.
+- The selected straight face owns the start/end seam.
+- The requested perimeter clear span is a target.
+- The closed perimeter is divided into the nearest whole number of equal bays.
+- No seam bay or quadrant absorbs a remainder.
+- Seam offsets resolve to the actual center of each straight rectangle face.
+
+Correction before acceptance
+----------------------------
+The initial Batch 002 archive placed the closed-perimeter remainder in one
+seam bay. This corrected archive divides the complete perimeter into equal
+bays and supersedes the initial uncommitted archive.
+
+Deletions
+---------
+None.

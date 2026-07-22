@@ -12,7 +12,12 @@ function workbench_name_valid(name) =
         if (candidate == name) candidate]) == 1;
 
 function workbench_render_mode_allowed(name, mode) =
-    workbench_name_valid(name) && mode == "report_only";
+    workbench_name_valid(name) &&
+    (
+        mode == "report_only" ||
+        ((name == "development" || name == "laboratory") &&
+            mode == "structural_wall")
+    );
 
 module validate_workbench_selection(
     workbench_name,

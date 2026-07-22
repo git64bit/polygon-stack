@@ -11,3 +11,31 @@ function project_spec(
     status = "stub",
     notes = ""
 ) = [name, kind, status, notes];
+
+function rounded_rectangle_wall_spec(
+    name,
+    outside_width,
+    outside_depth,
+    corner_radius,
+    perimeter_clear_span,
+    wall_clear_span,
+    wall_span_count,
+    trace_width,
+    deposited_layer_height,
+    deposited_layer_count,
+    seam_face = "SOUTH",
+    first_layer_pattern = "PERIMETER"
+) = [
+    name,
+    outside_width,
+    outside_depth,
+    corner_radius,
+    perimeter_clear_span,
+    wall_clear_span,
+    wall_span_count,
+    trace_width,
+    deposited_layer_height,
+    deposited_layer_count,
+    seam_face,
+    first_layer_pattern
+];

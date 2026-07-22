@@ -9,10 +9,10 @@ LABORATORY_PROJECTS = [
     project_spec(
         name = "ROUNDED_POLYGON_LAB",
         kind = "rounded_polygon",
-        status = "stub",
+        status = "laboratory",
         notes = str(
-            "Architecture-only placeholder for the rounded polygon wall ",
-            "grammar. No printable geometry is implemented in Batch 001."
+            "Mutable one-span rounded-rectangle wall. Layers alternate ",
+            "perimeter-dominant and cross-wall-dominant continuous paths."
         )
     )
 ];

@@ -1,11 +1,17 @@
-# Contract tests
+# Tests
 
-Open each test directly in OpenSCAD and press **F5**:
+Open each contract directly and use F5.
 
-```text
-workbench_wrapper_contract.scad
-workbench_registry_contract.scad
-public_foundation_contract.scad
-```
+Foundation contracts:
 
-Batch 001 contains no printable geometry. A passing test reports `PASS` in the console without an assertion error.
+- `public_foundation_contract.scad`
+- `workbench_registry_contract.scad`
+- `workbench_wrapper_contract.scad`
+
+Rounded rectangle contracts:
+
+- `rounded_rectangle_math_contract.scad`
+- `rounded_rectangle_path_contract.scad`
+- `rounded_rectangle_render_contract.scad`
+
+The render contract produces two direct-contact layers for visual inspection.
