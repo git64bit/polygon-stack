@@ -4,6 +4,7 @@ Open each contract directly and use F5.
 
 Foundation contracts:
 
+- `closed_contour_math_contract.scad`
 - `public_foundation_contract.scad`
 - `workbench_registry_contract.scad`
 - `workbench_wrapper_contract.scad`

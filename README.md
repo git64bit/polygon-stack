@@ -25,7 +25,9 @@ CROSS_WALL   full wall crossings joined around the perimeter
 A wall with `N` clear spans has `N + 1` deposited rails. Every layer remains
 one continuous path and rests directly on the prior layer. The requested
 perimeter clear span is a target; the complete closed perimeter is divided
-into the nearest even whole number of equal bays.
+into the nearest even whole number of equal bays. This even-bay rule applies
+to both rounded rectangles and regular polygons so cross-wall alternation
+closes correctly at the seam.
 
 The regular-polygon Workbench supports side counts `4` through `12`. Its
 nominal outside size is twice the outside apothem. For even-sided polygons

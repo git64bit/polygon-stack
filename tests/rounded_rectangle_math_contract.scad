@@ -36,6 +36,13 @@ three_span = rounded_rectangle_wall_spec(
 validate_rounded_rectangle_wall(one_span);
 validate_rounded_rectangle_wall(three_span);
 
+assert(round(
+    rounded_rectangle_outer_centerline_perimeter(one_span)
+        / rounded_rectangle_target_perimeter_pitch(one_span)
+) % 2 == 1);
+assert(rounded_rectangle_perimeter_bay_count(one_span) % 2 == 0);
+assert(rounded_rectangle_perimeter_bay_count(one_span) == 30);
+
 assert(rounded_rectangle_rail_count(one_span) == 2);
 assert(abs(rounded_rectangle_finished_wall_thickness(one_span) - 7.6)
     < 0.000001);

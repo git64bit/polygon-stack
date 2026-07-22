@@ -54,6 +54,8 @@ module validate_rounded_rectangle_wall(spec) {
         "Outside depth is too small for the requested wall spans.");
     assert(rounded_rectangle_perimeter_bay_count(spec) >= 4,
         "Rounded rectangle perimeter must contain at least four bays.");
+    assert(rounded_rectangle_perimeter_bay_count(spec) % 2 == 0,
+        "Rounded rectangle cross-wall alternation requires an even bay count.");
 
     perimeter_path = rounded_rectangle_perimeter_path(spec);
     cross_wall_path = rounded_rectangle_cross_wall_path(spec);

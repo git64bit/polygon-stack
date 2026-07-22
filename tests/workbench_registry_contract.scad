@@ -39,6 +39,6 @@ assert(workbench_render_mode_allowed("laboratory", "report_only"));
 assert(workbench_render_mode_allowed("laboratory", "structural_wall"));
 assert(workbench_render_mode_allowed("catalog", "report_only"));
 assert(!workbench_render_mode_allowed("catalog", "structural_wall"));
-assert(POLYGON_STACK_SCAFFOLD_VERSION == 4);
+assert(POLYGON_STACK_SCAFFOLD_VERSION == 5);
 
 echo("POLYGON STACK WORKBENCH REGISTRY CONTRACT: PASS");

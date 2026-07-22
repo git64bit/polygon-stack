@@ -1,0 +1,56 @@
+Polygon Stack Batch 006
+Base commit: d230805
+Version: 0.1.1
+
+Scope
+-----
+Correct rounded-rectangle cross-wall seam parity and document the deliberate
+boundary between immutable geometry and printed-artifact manufacturing data.
+
+New files
+---------
+BATCH_006_DELTA.txt
+lib/closed_contour_math.scad
+tests/closed_contour_math_contract.scad
+
+Changed files
+-------------
+BASE_SHA
+VERSION
+README.md
+polygon_stack.scad
+lib/rounded_rectangle_math.scad
+lib/regular_polygon_math.scad
+lib/rounded_rectangle_validation.scad
+docs/ARCHITECTURE.md
+tests/rounded_rectangle_math_contract.scad
+tests/rounded_rectangle_path_contract.scad
+tests/public_foundation_contract.scad
+tests/workbench_registry_contract.scad
+tests/README.md
+
+Geometry correction
+-------------------
+- Rounded rectangles and regular polygons now use one shared closed-contour
+  nearest-even bay-count resolver.
+- Rounded-rectangle validation now requires an even perimeter bay count.
+- The rounded-rectangle default geometry resolves its odd raw target of 29
+  bays to 30 equal bays.
+- Cross-wall seam closure is asserted by contract tests.
+- The unused `rounded_rectangle_regular_bay_count()` compatibility alias is
+  removed.
+
+Architecture decision
+---------------------
+- Laboratory specifications remain geometry-first and unrestricted by a
+  qualified material/nozzle/process registry.
+- Material, nozzle, filament, slicer, photographs, strength, and load-capacity
+  data belong to future printed-artifact and manufacturing records.
+
+Additional maintenance
+----------------------
+- Corrects the stale scaffold-version assertion in the registry contract.
+
+Deletions
+---------
+None.

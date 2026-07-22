@@ -33,8 +33,12 @@ assert(len(cross_wall_path) > 1 + bay_count * wall[RR_WALL_SPAN_COUNT]);
 assert(!path_has_zero_length_segment(perimeter_path));
 assert(!path_has_zero_length_segment(cross_wall_path));
 assert(point_distance_2d(perimeter_path[0], cross_wall_path[0]) < 0.000001);
+assert(bay_count % 2 == 0);
 assert(abs(equal_pitch * bay_count -
     rounded_rectangle_outer_centerline_perimeter(wall)) < 0.000001);
+assert(point_distance_2d(
+    cross_wall_path[0], cross_wall_path[len(cross_wall_path) - 1]
+) < 0.000001);
 
 for (rail_index = [0 : wall[RR_WALL_SPAN_COUNT]])
     assert(abs(

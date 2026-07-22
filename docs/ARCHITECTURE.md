@@ -49,3 +49,17 @@ paths are native Polygon Stack implementations.
 Laboratory records are mutable. Named Customizer presets retain useful
 parameter sets. Catalog records will reference accepted immutable Polygon
 Stack objects after physical testing.
+
+## Geometry and manufacturing boundary
+
+Polygon Stack Laboratory specifications describe geometry only. Trace width,
+deposited layer height, layer count, wall spans, and shape dimensions remain
+direct geometric inputs and are not restricted by a qualified material,
+nozzle, or process-profile registry.
+
+Material, nozzle, filament type and color, slicer settings, measured strength,
+load capacity, photographs, and other physical evidence belong to printed
+artifact and manufacturing records associated with a saved geometric part.
+They do not alter the immutable geometry encoded by the named Customizer
+preset and part number.
+

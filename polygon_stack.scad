@@ -8,7 +8,7 @@
 POLYGON_STACK_API_VERSION = 1;
 POLYGON_STACK_SCHEMA_VERSION = 5;
 POLYGON_STACK_SCAFFOLD_VERSION = 5;
-POLYGON_STACK_ROUNDED_RECTANGLE_CONTRACT_VERSION = 2;
+POLYGON_STACK_ROUNDED_RECTANGLE_CONTRACT_VERSION = 3;
 POLYGON_STACK_REGULAR_POLYGON_CONTRACT_VERSION = 2;
 
 include <lib/indices.scad>
@@ -16,6 +16,7 @@ include <lib/schema.scad>
 include <lib/lookup.scad>
 include <lib/validation.scad>
 include <lib/reporting.scad>
+include <lib/closed_contour_math.scad>
 
 include <lib/rounded_rectangle_math.scad>
 include <paths/rounded_rectangle_wall.scad>

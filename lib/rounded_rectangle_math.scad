@@ -68,17 +68,11 @@ function rounded_rectangle_target_perimeter_pitch(spec) =
     spec[RR_TRACE_WIDTH] + spec[RR_PERIMETER_CLEAR_SPAN];
 
 function rounded_rectangle_perimeter_bay_count(spec) =
-    max(
-        4,
-        round(
-            rounded_rectangle_outer_centerline_perimeter(spec)
-                / rounded_rectangle_target_perimeter_pitch(spec)
-        )
+    closed_contour_nearest_even_bay_count(
+        rounded_rectangle_outer_centerline_perimeter(spec)
+            / rounded_rectangle_target_perimeter_pitch(spec),
+        4
     );
-
-// Retained as a compatibility name for Batch 002 callers.
-function rounded_rectangle_regular_bay_count(spec) =
-    rounded_rectangle_perimeter_bay_count(spec);
 
 function rounded_rectangle_resolved_perimeter_pitch(spec) =
     rounded_rectangle_outer_centerline_perimeter(spec)
@@ -193,4 +187,4 @@ function rounded_rectangle_wall_point(spec, distance, rail = 0) =
     frame[0] + frame[1] * rounded_rectangle_rail_offset(spec, rail);
 
 function rounded_rectangle_contour_segment_count(spec) =
-    max(64, 4 * rounded_rectangle_regular_bay_count(spec));
+    max(64, 4 * rounded_rectangle_perimeter_bay_count(spec));

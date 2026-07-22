@@ -68,32 +68,8 @@ function regular_polygon_outer_centerline_perimeter(spec) =
 function regular_polygon_target_perimeter_pitch(spec) =
     spec[RP_TRACE_WIDTH] + spec[RP_PERIMETER_CLEAR_SPAN];
 
-// The cross-wall path alternates its perimeter advance between the outer and
-// inner rails. A closed contour therefore requires an even bay count; an odd
-// count would place two neighboring bays in the same phase at the seam.
-function _regular_polygon_nearest_even_bay_count(
-    target_count, minimum_count
-) =
-    let(
-        rounded_count = max(minimum_count, round(target_count)),
-        lower_even = rounded_count % 2 == 0
-            ? rounded_count
-            : rounded_count - 1,
-        upper_even = rounded_count % 2 == 0
-            ? rounded_count
-            : rounded_count + 1,
-        lower_allowed = lower_even >= minimum_count
-    )
-    rounded_count % 2 == 0
-        ? rounded_count
-        : !lower_allowed
-            ? upper_even
-            : target_count - lower_even <= upper_even - target_count
-                ? lower_even
-                : upper_even;
-
 function regular_polygon_perimeter_bay_count(spec) =
-    _regular_polygon_nearest_even_bay_count(
+    closed_contour_nearest_even_bay_count(
         regular_polygon_outer_centerline_perimeter(spec)
             / regular_polygon_target_perimeter_pitch(spec),
         spec[RP_SIDE_COUNT]
