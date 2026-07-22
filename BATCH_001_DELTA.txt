@@ -1,0 +1,43 @@
+Polygon Stack Batch 001 delta
+Base commit: e10f4ee
+Version: 0.0.1
+
+Purpose
+- Establish an independent Polygon Stack scaffold copied from proven Grid Stack organizational patterns.
+- Preserve Laboratory/Catalog separation, named registries, validation, reporting, and contract tests.
+- Introduce no printable geometry and no dependency on the Grid Stack repository.
+
+New or changed files
+BASE_SHA
+VERSION
+BATCH_001_DELTA.txt
+README.md
+default.scad
+main.scad
+polygon_stack.scad
+config/defaults.scad
+config/projects.scad
+config/workbenches.scad
+lib/indices.scad
+lib/lookup.scad
+lib/reporting.scad
+lib/schema.scad
+lib/validation.scad
+registries/catalog_projects.scad
+registries/laboratory_projects.scad
+workbenches/catalog.scad
+workbenches/laboratory.scad
+tests/README.md
+tests/public_foundation_contract.scad
+tests/workbench_registry_contract.scad
+tests/workbench_wrapper_contract.scad
+docs/ARCHITECTURE.md
+docs/DEVELOPMENT_WORKFLOW.md
+docs/PROJECT_SCOPE.md
+docs/PROVENANCE.md
+paths/README.md
+geometry/README.md
+objects/README.md
+
+Deletions
+- None.
